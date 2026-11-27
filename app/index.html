@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NusaStat — Indonesia in Numbers</title>
+<meta name="description" content="Statistik nasional Indonesia 2015-2025: penduduk, ekonomi, harga, dan tenaga kerja dari 38 provinsi, dalam satu tempat.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a3835'/%3E%3Crect x='7' y='17' width='5' height='9' rx='1' fill='%23e8a33d'/%3E%3Crect x='14' y='11' width='5' height='15' rx='1' fill='%23f2c063'/%3E%3Crect x='21' y='6' width='5' height='20' rx='1' fill='%23ffffff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#/">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="30" height="30"><rect x="2" y="18" width="6" height="12" rx="1.5" fill="#e8a33d"/><rect x="11" y="12" width="6" height="18" rx="1.5" fill="#f2c063"/><rect x="20" y="6" width="6" height="24" rx="1.5" fill="#ffffff"/></svg></span>
+      <span class="brand-text"><strong>NusaStat</strong><small>Indonesia in Numbers</small></span>
+    </a>
+    <button id="nav-toggle" class="nav-toggle" aria-label="Buka menu navigasi" aria-expanded="false">&#9776;</button>
+    <nav id="main-nav" class="main-nav" aria-label="Navigasi utama">
+      <a class="nav-link" href="#/">Dashboard</a>
+      <a class="nav-link" href="#/population">Penduduk</a>
+      <a class="nav-link" href="#/economy">Ekonomi</a>
+      <a class="nav-link" href="#/prices">Harga</a>
+      <a class="nav-link" href="#/labour">Tenaga Kerja</a>
+      <a class="nav-link" href="#/regions">Provinsi</a>
+      <a class="nav-link" href="#/compare">Bandingkan</a>
+      <a class="nav-link" href="#/about">Tentang</a>
+    </nav>
+    <div class="header-controls">
+      <div class="search-box">
+        <input id="global-search" type="search" placeholder="Cari provinsi atau halaman&hellip;" aria-label="Cari provinsi atau halaman" autocomplete="off">
+        <div id="search-results" class="search-results" hidden></div>
+      </div>
+      <label class="year-picker">Tahun
+        <select id="year-select" aria-label="Pilih tahun data">
+          <option value="2015">2015</option><option value="2016">2016</option><option value="2017">2017</option><option value="2018">2018</option><option value="2019">2019</option><option value="2020">2020</option><option value="2021">2021</option><option value="2022">2022</option><option value="2023">2023</option><option value="2024">2024</option><option value="2025" selected>2025</option>
+        </select>
+      </label>
+      <div class="currency-toggle" role="group" aria-label="Pilih mata uang">
+        <button type="button" data-currency="IDR" class="active">IDR</button>
+        <button type="button" data-currency="USD">USD</button>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="app" class="app" aria-live="polite"></main>
+<footer class="site-footer">
+  <p><strong>NusaStat</strong> &middot; Data ilustratif berbasis angka publik gaya BPS, 2015&ndash;2025. Bukan publikasi resmi. Lihat <a href="#/about">Tentang</a> untuk sumber dan metodologi.</p>
+  <p>Semua angka tertanam di situs ini dan bekerja tanpa jaringan. Kurs acuan IDR/USD: Rp16.300.</p>
+</footer>
+<div id="tooltip" class="tooltip" hidden></div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
