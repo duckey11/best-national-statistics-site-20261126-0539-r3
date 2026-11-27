@@ -50,7 +50,7 @@ export function renderDashboard(state) {
     kpiCard({ label: 'Inflasi (y-on-y)', value: fmtNum(NATIONAL.inflation[i], 2), unit: '%', delta: `${fmtChange(NATIONAL.inflation[i] - NATIONAL.inflation[prev])} dari ${YEARS[prev]}`, spark: sparkline(NATIONAL.inflation, RED), href: '#/prices' }),
     kpiCard({ label: 'Pengangguran terbuka', value: fmtNum(NATIONAL.unemployment[i], 2), unit: '%', delta: `${fmtChange(NATIONAL.unemployment[i] - NATIONAL.unemployment[prev])} dari ${YEARS[prev]}`, spark: sparkline(NATIONAL.unemployment, SLATE), href: '#/labour' }),
     kpiCard({ label: 'Kemiskinan', value: fmtNum(NATIONAL.poverty[i], 2), unit: '%', delta: `${fmtChange(NATIONAL.poverty[i] - NATIONAL.poverty[prev])} dari ${YEARS[prev]}`, spark: sparkline(NATIONAL.poverty, GREEN), href: '#/labour' }),
-    kpiCard({ label: 'PDB per kapita', value: fmtPerCapita(nationalGdpPerCapita(year), currency, USD_RATE), unit: currency === 'USD' ? 'per tahun' : 'per tahun', delta: `Partisipasi angkatan kerja ${fmtNum(NATIONAL.lfpr[i], 2)}%`, spark: sparkline(YEARS.map((y) => nationalGdpPerCapita(y)), TEAL), href: '#/economy' }),
+    kpiCard({ label: 'PDB per kapita', value: fmtPerCapita(nationalGdpPerCapita(year), currency, USD_RATE), unit: currency === 'USD' ? 'per tahun' : 'per tahun', delta: `Naik dari ${fmtPerCapita(nationalGdpPerCapita(2015), currency, USD_RATE)} pada 2015`, spark: sparkline(YEARS.map((y) => nationalGdpPerCapita(y)), TEAL), href: '#/economy' }),
   ].join('');
 
   const trend = lineChart({
