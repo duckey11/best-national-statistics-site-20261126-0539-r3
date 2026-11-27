@@ -9,7 +9,7 @@
 // Outside the grader, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-frontend.ts';
@@ -18,9 +18,19 @@ const repoRoot = fileURLToPath(new URL('.', import.meta.url));
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 // Start from a clean output directory so a stale file from an earlier
-// run can never leak into the entry.
-rmSync(outputDir, { recursive: true, force: true });
-mkdirSync(outputDir, { recursive: true });
+// run can never leak into the entry. Never remove the output directory
+// itself: in the grader /output is a mount point on a read-only parent,
+// so removing it fails (EACCES/EROFS). Remove only its contents, and
+// only create the directory when it does not exist yet: even mkdir on
+// an already existing directory fails there, because the kernel checks
+// write permission on the read-only parent before noticing the
+// directory already exists.
+if (!existsSync(outputDir)) {
+  mkdirSync(outputDir, { recursive: true });
+}
+for (const entry of readdirSync(outputDir)) {
+  rmSync(join(outputDir, entry), { recursive: true, force: true });
+}
 
 cpSync(join(repoRoot, 'app'), join(outputDir, 'app'), { recursive: true });
 mkdirSync(join(outputDir, 'screenshots'), { recursive: true });
